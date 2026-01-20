@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What is D3.js? - A comprehensive introduction to D3.js data visualization library">
+    <title>What is D3.js? - Introduction & Use Cases</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-animation"><div class="floating-shapes" id="floatingShapes"></div></div>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span class="d3-logo">D3</span><span class="nav-title">.js Introduction</span></div>
+        <div class="nav-links">
+            <a href="#what-is-d3" class="nav-link active">What is D3?</a>
+            <a href="#why-d3" class="nav-link">Why D3?</a>
+            <a href="#use-cases" class="nav-link">Use Cases</a>
+            <a href="#live-demos" class="nav-link">Live Demos</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Data-Driven Documents</div>
+            <h1 class="hero-title"><span class="gradient-text">D3.js</span><span class="hero-subtitle">The Power of Data Visualization</span></h1>
+            <p class="hero-description">Transform raw data into stunning, interactive visualizations</p>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-number">110K+</span><span class="stat-label">GitHub Stars</span></div>
+                <div class="stat-item"><span class="stat-number">1M+</span><span class="stat-label">Weekly Downloads</span></div>
+                <div class="stat-item"><span class="stat-number">2011</span><span class="stat-label">First Released</span></div>
+            </div>
+        </div>
+        <div class="hero-visualization" id="heroViz"></div>
+    </header>
+
+    <section class="section" id="what-is-d3">
+        <div class="section-header"><span class="section-number">01</span><h2 class="section-title">What is D3.js?</h2></div>
+        <div class="section-content">
+            <div class="definition-card">
+                <div class="definition-icon"><svg viewBox="0 0 100 100"><text x="50" y="65" text-anchor="middle" class="d3-text">D3</text></svg></div>
+                <div class="definition-content">
+                    <h3>Data-Driven Documents</h3>
+                    <p><strong>D3.js</strong> is a powerful JavaScript library for creating dynamic, interactive data visualizations using <span class="highlight">HTML</span>, <span class="highlight">SVG</span>, and <span class="highlight">CSS</span>.</p>
+                </div>
+            </div>
+            <div class="concept-grid">
+                <div class="concept-card"><div class="concept-icon data-icon">📊</div><h4>Data</h4><p>Your raw information - JSON, CSV, or any data format</p></div>
+                <div class="concept-arrow">→</div>
+                <div class="concept-card"><div class="concept-icon driven-icon">⚡</div><h4>Driven</h4><p>Data controls the visualization</p></div>
+                <div class="concept-arrow">→</div>
+                <div class="concept-card"><div class="concept-icon documents-icon">📄</div><h4>Documents</h4><p>DOM manipulation creates visuals</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark-section" id="why-d3">
+        <div class="section-header"><span class="section-number">02</span><h2 class="section-title">Why Choose D3.js?</h2></div>
+        <div class="section-content">
+            <div class="benefits-showcase">
+                <div class="benefit-card"><div class="benefit-icon">🎯</div><h3>Complete Control</h3><p>Pixel-perfect control over every visual element</p></div>
+                <div class="benefit-card"><div class="benefit-icon">🌐</div><h3>Web Standards</h3><p>Built on HTML, SVG, and CSS</p></div>
+                <div class="benefit-card"><div class="benefit-icon">📦</div><h3>Modular Design</h3><p>30+ focused modules - import only what you need</p></div>
+                <div class="benefit-card"><div class="benefit-icon">🚀</div><h3>Rich Ecosystem</h3><p>Scales, axes, shapes, colors, and more</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="use-cases">
+        <div class="section-header"><span class="section-number">03</span><h2 class="section-title">Use Cases</h2></div>
+        <div class="section-content">
+            <div class="use-cases-grid">
+                <div class="use-case-card" id="useCase1"><div class="use-case-preview" id="barChartPreview"></div><div class="use-case-info"><h3>📊 Business Analytics</h3><p>Dashboards, KPIs, sales funnels</p></div></div>
+                <div class="use-case-card" id="useCase2"><div class="use-case-preview" id="networkPreview"></div><div class="use-case-info"><h3>🌐 Network Graphs</h3><p>Social networks, org charts</p></div></div>
+                <div class="use-case-card" id="useCase3"><div class="use-case-preview" id="geoPreview"></div><div class="use-case-info"><h3>🗺️ Geographic Maps</h3><p>Choropleth, heat maps</p></div></div>
+                <div class="use-case-card" id="useCase4"><div class="use-case-preview" id="timeSeriesPreview"></div><div class="use-case-info"><h3>📈 Time Series</h3><p>Stock prices, trends</p></div></div>
+                <div class="use-case-card" id="useCase5"><div class="use-case-preview" id="hierarchyPreview"></div><div class="use-case-info"><h3>🌳 Hierarchies</h3><p>Treemaps, sunbursts</p></div></div>
+                <div class="use-case-card" id="useCase6"><div class="use-case-preview" id="scientificPreview"></div><div class="use-case-info"><h3>🔬 Scientific Data</h3><p>Scatter plots, heatmaps</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark-section" id="live-demos">
+        <div class="section-header"><span class="section-number">04</span><h2 class="section-title">Live Demos</h2></div>
+        <div class="section-content">
+            <div class="demo-tabs">
+                <button class="demo-tab active" data-demo="bar">Bar Chart</button>
+                <button class="demo-tab" data-demo="bubble">Bubble Chart</button>
+                <button class="demo-tab" data-demo="force">Force Graph</button>
+                <button class="demo-tab" data-demo="donut">Donut Chart</button>
+            </div>
+            <div class="demo-container">
+                <div class="demo-panel" id="barDemo"><div class="demo-header"><h3>Interactive Bar Chart</h3></div><div class="demo-viz" id="barChartDemo"></div><div class="demo-controls"><button class="control-btn" id="updateBarData">🔄 Update</button><button class="control-btn" id="sortBars">↕️ Sort</button></div></div>
+                <div class="demo-panel hidden" id="bubbleDemo"><div class="demo-header"><h3>Bubble Chart</h3></div><div class="demo-viz" id="bubbleChartDemo"></div><div class="demo-controls"><button class="control-btn" id="updateBubbleData">🔄 Randomize</button></div></div>
+                <div class="demo-panel hidden" id="forceDemo"><div class="demo-header"><h3>Force-Directed Graph</h3></div><div class="demo-viz" id="forceGraphDemo"></div><div class="demo-controls"><button class="control-btn" id="addNode">➕ Add Node</button><button class="control-btn" id="resetForce">🔄 Reset</button></div></div>
+                <div class="demo-panel hidden" id="donutDemo"><div class="demo-header"><h3>Donut Chart</h3></div><div class="demo-viz" id="donutChartDemo"></div><div class="demo-controls"><button class="control-btn" id="updateDonutData">🔄 Update</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="getting-started">
+        <div class="section-header"><span class="section-number">05</span><h2 class="section-title">Getting Started</h2></div>
+        <div class="section-content">
+            <div class="getting-started-grid">
+                <div class="start-card"><div class="start-step">1</div><h3>Include D3.js</h3><code>&lt;script src="https://d3js.org/d3.v7.min.js"&gt;&lt;/script&gt;</code></div>
+                <div class="start-card"><div class="start-step">2</div><h3>Create Container</h3><code>&lt;svg id="chart"&gt;&lt;/svg&gt;</code></div>
+                <div class="start-card"><div class="start-step">3</div><h3>Visualize Data</h3><code>d3.select("#chart").selectAll("rect").data(data).join("rect")</code></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="footer-content"><span class="d3-logo">D3</span><span>.js Introduction Demo</span><p>Built with D3.js v7</p></div></footer>
+    <script src="app.js"></script>
+</body>
+</html>

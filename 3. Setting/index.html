@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Setting up the Environment - VS Code, Live Server, and NPM for D3.js Development">
+    <title>D3.js Environment Setup - VS Code, Live Server & NPM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="floating-shapes" id="floatingShapes"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand"><span class="d3-logo">D3</span><span class="nav-title">.js Setup</span></div>
+        <div class="nav-links">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#vscode" class="nav-link">VS Code</a>
+            <a href="#liveserver" class="nav-link">Live Server</a>
+            <a href="#npm" class="nav-link">NPM</a>
+            <a href="#workflow" class="nav-link">Workflow</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🛠️ Development Environment</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Setup Guide</span>
+                <span class="hero-subtitle">VS Code + Live Server + NPM</span>
+            </h1>
+            <p class="hero-description">Everything you need to start building stunning D3.js visualizations</p>
+            <div class="hero-tools">
+                <div class="tool-badge vscode"><span class="tool-icon">📝</span>VS Code</div>
+                <span class="tool-connector">+</span>
+                <div class="tool-badge liveserver"><span class="tool-icon">🔴</span>Live Server</div>
+                <span class="tool-connector">+</span>
+                <div class="tool-badge npm"><span class="tool-icon">📦</span>NPM</div>
+            </div>
+        </div>
+        <div class="hero-visualization" id="heroViz"></div>
+    </header>
+
+    <section class="section" id="overview">
+        <div class="section-header"><span class="section-number">01</span>
+            <h2 class="section-title">Why This Stack?</h2>
+        </div>
+        <div class="section-content">
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="overview-icon">⚡</div>
+                    <h3>Fast Development</h3>
+                    <p>Real-time preview with hot reload</p>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">🎯</div>
+                    <h3>IntelliSense</h3>
+                    <p>Smart code completion for D3.js</p>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">🔧</div>
+                    <h3>Debugging Tools</h3>
+                    <p>Built-in debugger and console</p>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">📦</div>
+                    <h3>Package Management</h3>
+                    <p>Easy D3.js module installation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark-section" id="vscode">
+        <div class="section-header"><span class="section-number">02</span>
+            <h2 class="section-title">Visual Studio Code</h2>
+        </div>
+        <div class="section-content">
+            <div class="vscode-showcase">
+                <div class="vscode-info">
+                    <h3>The #1 Code Editor for Web Development</h3>
+                    <div class="install-steps">
+                        <div class="install-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Download VS Code</h4><code class="code-block">https://code.visualstudio.com</code>
+                            </div>
+                        </div>
+                        <div class="install-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Install for your OS</h4>
+                                <div class="os-badges"><span class="os-badge">🪟 Windows</span><span class="os-badge">🍎
+                                        macOS</span><span class="os-badge">🐧 Linux</span></div>
+                            </div>
+                        </div>
+                        <div class="install-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Install Extensions</h4>
+                                <p>Add recommended extensions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vscode-preview" id="vscodePreview"></div>
+            </div>
+            <h3 class="subsection-title">Essential Extensions</h3>
+            <div class="extensions-grid">
+                <div class="extension-card">
+                    <div class="ext-header">
+                        <div class="ext-icon">🔴</div>
+                        <div class="ext-info">
+                            <h4>Live Server</h4><span class="ext-installs">50M+ installs</span>
+                        </div>
+                    </div>
+                    <p>Local dev server with live reload</p><code>ritwickdey.LiveServer</code>
+                </div>
+                <div class="extension-card">
+                    <div class="ext-header">
+                        <div class="ext-icon">💅</div>
+                        <div class="ext-info">
+                            <h4>Prettier</h4><span class="ext-installs">45M+ installs</span>
+                        </div>
+                    </div>
+                    <p>Auto-format code on save</p><code>esbenp.prettier-vscode</code>
+                </div>
+                <div class="extension-card">
+                    <div class="ext-header">
+                        <div class="ext-icon">🔍</div>
+                        <div class="ext-info">
+                            <h4>ESLint</h4><span class="ext-installs">30M+ installs</span>
+                        </div>
+                    </div>
+                    <p>Find and fix JS problems</p><code>dbaeumer.vscode-eslint</code>
+                </div>
+                <div class="extension-card">
+                    <div class="ext-header">
+                        <div class="ext-icon">📊</div>
+                        <div class="ext-info">
+                            <h4>JS Snippets</h4><span class="ext-installs">15M+ installs</span>
+                        </div>
+                    </div>
+                    <p>ES6 code snippets</p><code>xabikos.JavaScriptSnippets</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="liveserver">
+        <div class="section-header"><span class="section-number">03</span>
+            <h2 class="section-title">Live Server</h2>
+        </div>
+        <div class="section-content">
+            <div class="liveserver-demo">
+                <div class="demo-explanation">
+                    <h3>Why Live Server?</h3>
+                    <div class="reason-cards">
+                        <div class="reason-card">
+                            <div class="reason-icon">🔄</div>
+                            <h4>Auto Reload</h4>
+                            <p>Refreshes browser on save</p>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">🌐</div>
+                            <h4>Local Server</h4>
+                            <p>HTTP server for data files</p>
+                        </div>
+                        <div class="reason-card">
+                            <div class="reason-icon">⛔</div>
+                            <h4>Avoid CORS</h4>
+                            <p>No cross-origin errors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="liveserver-animation" id="liveserverDemo">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                                    class="dot green"></span></div>
+                            <div class="browser-url"><span class="live-indicator"></span>localhost:5500</div>
+                        </div>
+                        <div class="browser-content" id="browserContent"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="how-to-use">
+                <h3 class="subsection-title">How to Use</h3>
+                <div class="usage-grid">
+                    <div class="usage-card">
+                        <div class="usage-step">1</div>
+                        <h4>Right-Click</h4>
+                        <div class="context-menu">
+                            <div class="menu-item">Open with Live Server</div>
+                        </div>
+                    </div>
+                    <div class="usage-card">
+                        <div class="usage-step">2</div>
+                        <h4>Status Bar</h4>
+                        <div class="status-bar"><span class="go-live-btn">Go Live</span></div>
+                    </div>
+                    <div class="usage-card">
+                        <div class="usage-step">3</div>
+                        <h4>Shortcut</h4>
+                        <div class="keyboard-shortcut"><kbd>Alt</kbd>+<kbd>L</kbd>+<kbd>O</kbd></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark-section" id="npm">
+        <div class="section-header"><span class="section-number">04</span>
+            <h2 class="section-title">NPM & Node.js</h2>
+        </div>
+        <div class="section-content">
+            <div class="npm-intro">
+                <div class="npm-logo-section">
+                    <div class="npm-logo">npm</div>
+                </div>
+                <div class="npm-description">
+                    <h3>Node Package Manager</h3>
+                    <p>Install D3.js and manage dependencies</p>
+                </div>
+            </div>
+            <div class="npm-options">
+                <h3 class="subsection-title">Two Ways to Use D3.js</h3>
+                <div class="options-comparison">
+                    <div class="option-card cdn-option"><span class="option-badge beginner">Beginner</span>
+                        <h4>CDN Link</h4>
+                        <pre
+                            class="code-block"><code>&lt;script src="https://d3js.org/d3.v7.min.js"&gt;&lt;/script&gt;</code></pre>
+                        <div class="pros"><span>✅</span> No setup needed</div>
+                    </div>
+                    <div class="option-divider"><span>VS</span></div>
+                    <div class="option-card npm-option"><span class="option-badge professional">Pro</span>
+                        <h4>NPM Install</h4>
+                        <pre class="code-block"><code>npm install d3</code></pre>
+                        <div class="pros"><span>✅</span> Version control & Tree shaking</div>
+                    </div>
+                </div>
+            </div>
+            <div class="terminal-demo">
+                <h3 class="subsection-title">NPM Commands</h3>
+                <div class="terminal" id="terminalDemo">
+                    <div class="terminal-header">
+                        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                                class="dot green"></span></div><span class="terminal-title">Terminal</span>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-line"><span class="prompt">$</span><span class="command"
+                                id="currentCommand"></span><span class="cursor">▋</span></div>
+                    </div>
+                    <div class="terminal-controls"><button class="terminal-btn" data-cmd="init">npm init</button><button
+                            class="terminal-btn" data-cmd="install">npm install d3</button><button class="terminal-btn"
+                            data-cmd="modules">npm install d3-selection</button></div>
+                </div>
+            </div>
+            <div class="modules-showcase">
+                <h3 class="subsection-title">Popular D3 Modules</h3>
+                <div class="modules-grid" id="modulesGrid">
+                    <div class="module-card">
+                        <div class="module-icon">🎯</div>
+                        <h4>d3-selection</h4>
+                        <p>DOM manipulation</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">📏</div>
+                        <h4>d3-scale</h4>
+                        <p>Data to visual mapping</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">📐</div>
+                        <h4>d3-axis</h4>
+                        <p>Chart axes</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">🔷</div>
+                        <h4>d3-shape</h4>
+                        <p>Lines, arcs, areas</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">✨</div>
+                        <h4>d3-transition</h4>
+                        <p>Smooth animations</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">📡</div>
+                        <h4>d3-fetch</h4>
+                        <p>Load data files</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="workflow">
+        <div class="section-header"><span class="section-number">05</span>
+            <h2 class="section-title">Complete Workflow</h2>
+        </div>
+        <div class="section-content">
+            <div class="workflow-timeline">
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot"></div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">📁</div>
+                        <h4>Create Project</h4><code>mkdir my-d3-project</code>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot"></div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">📝</div>
+                        <h4>Open in VS Code</h4><code>code .</code>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot"></div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">📄</div>
+                        <h4>Create Files</h4>
+                        <div class="file-structure">
+                            <div class="file">index.html, styles.css, app.js</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot"></div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">🔗</div>
+                        <h4>Add D3.js</h4><code>&lt;script src="d3.v7.min.js"&gt;</code>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot"></div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">🚀</div>
+                        <h4>Start Live Server</h4>
+                        <p>Right-click → Open with Live Server</p>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-marker">
+                        <div class="step-dot final"></div>
+                    </div>
+                    <div class="step-content">
+                        <div class="step-icon">✨</div>
+                        <h4>Start Coding!</h4>
+                        <p>Environment ready</p>
+                    </div>
+                </div>
+            </div>
+            <div class="starter-template">
+                <h3 class="subsection-title">Starter Template</h3>
+                <div class="code-editor">
+                    <div class="code-tabs"><button class="code-tab active" data-file="html">index.html</button><button
+                            class="code-tab" data-file="css">styles.css</button><button class="code-tab"
+                            data-file="js">app.js</button></div>
+                    <div class="code-content" id="codeContent"></div>
+                    <button class="copy-btn" id="copyCode">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section dark-section" id="summary">
+        <div class="section-header"><span class="section-number">06</span>
+            <h2 class="section-title">Quick Summary</h2>
+        </div>
+        <div class="section-content">
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon vscode-bg">📝</div>
+                    <h3>VS Code</h3>
+                    <ul>
+                        <li>Download from code.visualstudio.com</li>
+                        <li>Install Live Server extension</li>
+                        <li>Add Prettier & ESLint</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon liveserver-bg">🔴</div>
+                    <h3>Live Server</h3>
+                    <ul>
+                        <li>Right-click → Open with Live Server</li>
+                        <li>Or click "Go Live"</li>
+                        <li>Auto-reloads on save</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon npm-bg">📦</div>
+                    <h3>NPM</h3>
+                    <ul>
+                        <li>CDN for quick prototypes</li>
+                        <li>NPM for production</li>
+                        <li>Install modules as needed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cta-section">
+                <h3>Ready to Build?</h3>
+                <div class="cta-visual" id="ctaVisual"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content"><span class="d3-logo">D3</span><span>.js Setup Guide</span>
+            <p>Built with D3.js v7</p>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>

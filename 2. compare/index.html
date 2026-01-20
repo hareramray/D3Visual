@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="D3.js vs Chart.js vs Recharts - When to use which visualization library">
+    <title>D3.js vs Chart.js vs Recharts Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span class="logo-icon">📊</span><span class="logo-text">Chart Library Showdown</span></div>
+                <nav class="nav">
+                    <a href="#overview" class="nav-link">Overview</a>
+                    <a href="#comparison" class="nav-link">Compare</a>
+                    <a href="#live-demo" class="nav-link">Live Demo</a>
+                    <a href="#decision" class="nav-link">Decision Guide</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🎯 The Ultimate Comparison</div>
+                <h1 class="hero-title">
+                    <span class="d3-text">D3.js</span> vs 
+                    <span class="chartjs-text">Chart.js</span> vs 
+                    <span class="recharts-text">Recharts</span>
+                </h1>
+                <p class="hero-subtitle">When to Use Which? A Visual Deep Dive</p>
+                <div class="hero-stats">
+                    <div class="stat-card"><div class="stat-icon d3-bg">🎨</div><div class="stat-info"><span class="stat-label">D3.js</span><span class="stat-value">Full Control</span></div></div>
+                    <div class="stat-card"><div class="stat-icon chartjs-bg">⚡</div><div class="stat-info"><span class="stat-label">Chart.js</span><span class="stat-value">Quick Setup</span></div></div>
+                    <div class="stat-card"><div class="stat-icon recharts-bg">⚛️</div><div class="stat-info"><span class="stat-label">Recharts</span><span class="stat-value">React Native</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="overview" id="overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Overview</span>
+                <h2 class="section-title">At a Glance</h2>
+            </div>
+            <div class="library-cards">
+                <div class="library-card d3-card">
+                    <div class="card-header"><h3>D3.js</h3><span class="card-tagline">Data-Driven Documents</span></div>
+                    <div class="card-body">
+                        <p class="philosophy">"Give developers complete control over every pixel"</p>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Low-level, maximum flexibility</li>
+                            <li><span class="check">✓</span> Direct DOM manipulation</li>
+                            <li><span class="check">✓</span> Custom animations & interactions</li>
+                            <li><span class="warn">⚠</span> Steep learning curve</li>
+                        </ul>
+                        <div class="card-stats"><span>~230KB</span><span>108K+ ⭐</span></div>
+                    </div>
+                </div>
+                <div class="library-card chartjs-card">
+                    <div class="card-header"><h3>Chart.js</h3><span class="card-tagline">Simple yet flexible</span></div>
+                    <div class="card-body">
+                        <p class="philosophy">"Make beautiful charts accessible to everyone"</p>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Easy to get started</li>
+                            <li><span class="check">✓</span> Canvas-based rendering</li>
+                            <li><span class="check">✓</span> Built-in chart types</li>
+                            <li><span class="warn">⚠</span> Limited customization</li>
+                        </ul>
+                        <div class="card-stats"><span>~65KB</span><span>64K+ ⭐</span></div>
+                    </div>
+                </div>
+                <div class="library-card recharts-card">
+                    <div class="card-header"><h3>Recharts</h3><span class="card-tagline">React charting library</span></div>
+                    <div class="card-body">
+                        <p class="philosophy">"Charts as React components, the React way"</p>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Native React integration</li>
+                            <li><span class="check">✓</span> Declarative components</li>
+                            <li><span class="check">✓</span> D3 under the hood</li>
+                            <li><span class="warn">⚠</span> React-only</li>
+                        </ul>
+                        <div class="card-stats"><span>~45KB</span><span>24K+ ⭐</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison-section" id="comparison">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Comparison</span>
+                <h2 class="section-title">Feature by Feature</h2>
+            </div>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead><tr><th>Feature</th><th class="d3-col">D3.js</th><th class="chartjs-col">Chart.js</th><th class="recharts-col">Recharts</th></tr></thead>
+                    <tbody id="comparison-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="live-demo" id="live-demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Live Demo</span>
+                <h2 class="section-title">Same Data, Different Libraries</h2>
+            </div>
+            <div class="demo-controls">
+                <button class="demo-btn active" data-chart="bar">Bar Chart</button>
+                <button class="demo-btn" data-chart="line">Line Chart</button>
+                <button class="demo-btn" data-chart="pie">Pie Chart</button>
+            </div>
+            <div class="demo-grid">
+                <div class="demo-card d3-demo">
+                    <div class="demo-header"><span class="lib-badge d3-badge">D3.js</span><span class="render-time" id="d3-time">-ms</span></div>
+                    <div class="demo-chart" id="d3-chart"></div>
+                    <div class="demo-footer"><span id="d3-lines">~50 lines</span></div>
+                </div>
+                <div class="demo-card chartjs-demo">
+                    <div class="demo-header"><span class="lib-badge chartjs-badge">Chart.js</span><span class="render-time" id="chartjs-time">-ms</span></div>
+                    <div class="demo-chart"><canvas id="chartjs-chart"></canvas></div>
+                    <div class="demo-footer"><span id="chartjs-lines">~15 lines</span></div>
+                </div>
+                <div class="demo-card recharts-demo">
+                    <div class="demo-header"><span class="lib-badge recharts-badge">Recharts</span><span class="render-time">React SSR</span></div>
+                    <div class="demo-chart" id="recharts-chart"></div>
+                    <div class="demo-footer"><span>~12 lines JSX</span></div>
+                </div>
+            </div>
+            <button class="randomize-btn" id="randomize-data">🎲 Randomize Data</button>
+        </div>
+    </section>
+
+    <section class="use-cases" id="use-cases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Use Cases</span>
+                <h2 class="section-title">Real-World Scenarios</h2>
+            </div>
+            <div class="scenarios-grid" id="scenarios-grid"></div>
+        </div>
+    </section>
+
+    <section class="decision-section" id="decision">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Decision Guide</span>
+                <h2 class="section-title">Interactive Decision Tree</h2>
+            </div>
+            <div class="decision-tree" id="decision-tree"></div>
+        </div>
+    </section>
+
+    <section class="code-section" id="code">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Code Examples</span>
+                <h2 class="section-title">See the Difference</h2>
+            </div>
+            <div class="code-comparison" id="code-comparison"></div>
+        </div>
+    </section>
+
+    <section class="summary-section">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Quick Summary</h2></div>
+            <div class="summary-grid" id="summary-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Made with ❤️ for data visualization enthusiasts</p>
+            <div class="footer-links">
+                <a href="https://d3js.org" target="_blank">D3.js</a>
+                <a href="https://www.chartjs.org" target="_blank">Chart.js</a>
+                <a href="https://recharts.org" target="_blank">Recharts</a>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
